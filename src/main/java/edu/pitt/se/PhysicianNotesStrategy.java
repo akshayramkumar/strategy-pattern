@@ -1,6 +1,6 @@
 package edu.pitt.se;
 
-public class PhysicianNotesStrategy{
+public class PhysicianNotesStrategy implements DataProcessingStrategy {
     @Override
     public String process(String input){
         String result = input;
