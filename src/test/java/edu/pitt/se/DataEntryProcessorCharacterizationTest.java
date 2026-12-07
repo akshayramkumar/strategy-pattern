@@ -12,7 +12,7 @@ class DataEntryProcessorCharacterizationTest {
     @Test
     void patient_validRecord_anonymizesName() {
         processor.setStrategy(new PatientDataStrategy());
-        String out = processor.process("patient", "Name: Katie Bryce, Condition: unknown");
+        String out = processor.run("patient", "Name: Katie Bryce, Condition: unknown");
         assertEquals("[PATIENT] Name: *****, Condition: unknown", out);
     }
 
@@ -20,13 +20,13 @@ class DataEntryProcessorCharacterizationTest {
     void patient_missingCondition_returnsInvalid() {
         processor.setStrategy(new PatientDataStrategy());
         assertEquals("Invalid patient record.",
-                processor.process("patient", "Name: Katie Bryce"));
+        processor.run("patient", "Name: Katie Bryce"));
     }
 
     @Test
     void patient_typeIsCaseInsensitive() {
         processor.setStrategy(new PatientDataStrategy());
-        String out = processor.process("PATIENT", "Name: Meredith Grey, Condition: fatigue");
+        String out = processor.run("PATIENT", "Name: Meredith Grey, Condition: fatigue");
         assertEquals("[PATIENT] Name: *****, Condition: fatigue", out);
     }
 
@@ -34,7 +34,7 @@ class DataEntryProcessorCharacterizationTest {
     @Test
     void notes_expandsAbbreviationsAndStripsFillers() {
         processor.setStrategy(new PhysicianNotesStrategy());
-        String out = processor.process("notes", "pt reports uhm pain in left ankle");
+        String out = processor.run("notes", "pt reports uhm pain in left ankle");
         assertEquals("[NOTES] patient reports pain in left ankle", out);
     }
 
@@ -42,7 +42,7 @@ class DataEntryProcessorCharacterizationTest {
     void notes_expandsBp() {
         processor.setStrategy(new PhysicianNotesStrategy());
         assertEquals("[NOTES] bp is elevated".replace("bp", "blood pressure"),
-                processor.process("notes", "bp is elevated"));
+        processor.run("notes", "bp is elevated"));
     }
 
     // Schedule test cases
@@ -50,7 +50,7 @@ class DataEntryProcessorCharacterizationTest {
     void schedule_normalizesTimes() {
         processor.setStrategy(new AppointmentScheduleStrategy());
         assertEquals("[SCHEDULE] Appointment at 09:00 with Dr. Grey",
-                processor.process("schedule", "Appointment at 9am with Dr. Grey"));
+        processor.run("schedule", "Appointment at 9am with Dr. Grey"));
     }
 
 
