@@ -14,3 +14,4 @@ public class AppointmentScheduleStrategy implements DataProcessingStrategy {
 
         return "[SCHEDULE] "+result;
     }
+}
